@@ -1,0 +1,218 @@
+﻿import { Link } from "react-router-dom";
+
+const collectionLinks = [
+  { label: "Men T-Shirts", to: "/collections/men" },
+  { label: "Women T-Shirts", to: "/collections/women" },
+  { label: "Printed T-Shirts", to: "/collections/printed" },
+  { label: "New Arrivals", to: "/collections/new-arrivals" },
+  { label: "Trending", to: "/collections/trending" },
+  { label: "Custom Printed", to: "/collections/custom-printed" },
+  { label: "Bulk Printed", to: "/collections/bulk-printed" },
+];
+
+const footerLinkClass =
+  "w-fit text-[12px] leading-6 text-[#b8b0bd] transition-colors duration-200 hover:text-[#c1a47e]";
+
+function FooterLink({ to, children }) {
+  return (
+    <Link to={to} className={footerLinkClass}>
+      {children}
+    </Link>
+  );
+}
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#26212a] text-white">
+      {/* MAIN FOOTER */}
+      <div className="mx-auto grid max-w-[1700px] grid-cols-1 gap-12 px-6 py-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.55fr_1fr_1fr_1fr] lg:gap-14 lg:px-16 lg:py-20">
+
+        {/* BRAND COLUMN */}
+        <div className="max-w-[440px]">
+          <Link to="/" className="inline-flex items-center gap-2">
+            <span className="font-serif text-[37px] font-semibold tracking-[-0.09em] text-white">
+              THREADRARE<span className="text-[#b69a75]">.</span>
+            </span>
+          </Link>
+
+          <p className="mt-4 text-[9px] font-semibold tracking-[0.32em] text-[#b69a75]">
+            MADE FOR YOUR OWN WAY
+          </p>
+
+          <p className="mt-7 max-w-[390px] text-[13px] leading-[2] text-[#b8b0bd]">
+            A considered approach to everyday dressing. Discover thoughtfully
+            designed T-shirts, distinctive details and effortless styles
+            made to feel like your own.
+          </p>
+
+          <div className="mt-8">
+            <p className="mb-4 text-[10px] font-bold tracking-[0.18em] text-[#c1a47e]">
+              EXPLORE THREADRARE
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/shop"
+                className="border border-white/15 px-4 py-2.5 text-[9px] tracking-[0.14em] text-[#d5ced8] transition hover:border-[#b69a75] hover:text-[#d6bb96]"
+              >
+                SHOP ALL
+              </Link>
+              <Link
+                to="/about"
+                className="border border-white/15 px-4 py-2.5 text-[9px] tracking-[0.14em] text-[#d5ced8] transition hover:border-[#b69a75] hover:text-[#d6bb96]"
+              >
+                OUR STORY
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* QUICK LINKS */}
+        <div>
+          <h3 className="mb-7 text-[10px] font-bold tracking-[0.2em] text-[#c1a47e]">
+            QUICK LINKS
+          </h3>
+          <div className="flex flex-col items-start gap-3">
+            <FooterLink to="/shop">Shop All</FooterLink>
+            <FooterLink to="/collections">Collections</FooterLink>
+            <FooterLink to="/collections/new-arrivals">New Arrivals</FooterLink>
+            <FooterLink to="/collections/trending">Trending</FooterLink>
+            <FooterLink to="/wishlist">Wishlist</FooterLink>
+            <FooterLink to="/about">Our Story</FooterLink>
+            <FooterLink to="/register">My Account</FooterLink>
+          </div>
+        </div>
+
+        {/* COLLECTIONS */}
+        <div>
+          <h3 className="mb-7 text-[10px] font-bold tracking-[0.2em] text-[#c1a47e]">
+            COLLECTIONS
+          </h3>
+          <div className="flex flex-col items-start gap-3">
+            {collectionLinks.map((item) => (
+              <FooterLink key={item.to} to={item.to}>
+                {item.label}
+              </FooterLink>
+            ))}
+          </div>
+        </div>
+
+        {/* CUSTOMER CARE */}
+        <div>
+          <h3 className="mb-7 text-[10px] font-bold tracking-[0.2em] text-[#c1a47e]">
+            CUSTOMER CARE
+          </h3>
+
+          <div className="flex flex-col items-start gap-3">
+            <FooterLink to="/about">Contact & Support</FooterLink>
+            <FooterLink to="/about">Frequently Asked Questions</FooterLink>
+            <FooterLink to="/about">About THREADRARE</FooterLink>
+            <FooterLink to="/shop">Shopping Guide</FooterLink>
+            <FooterLink to="/wishlist">Wishlist</FooterLink>
+          </div>
+
+          <div className="mt-9 border-t border-white/10 pt-6">
+            <p className="text-[9px] font-bold tracking-[0.2em] text-[#c1a47e]">
+              THE THREADRARE NOTE
+            </p>
+            <p className="mt-3 text-[11px] leading-6 text-[#a9a1ae]">
+              Good design is in the details. Find the pieces that feel
+              distinctly yours.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* BRAND PROMISE STRIP */}
+      <div className="border-y border-white/10">
+        <div className="mx-auto grid max-w-[1700px] grid-cols-1 gap-7 px-6 py-8 sm:grid-cols-3 sm:px-10 lg:px-16">
+          {[
+            {
+              title: "CONSIDERED DESIGN",
+              subtitle: "Details that make a difference",
+              symbol: "✳",
+            },
+            {
+              title: "EVERYDAY EXPRESSION",
+              subtitle: "Style that feels like your own",
+              symbol: "◇",
+            },
+            {
+              title: "THE THREADRARE EDIT",
+              subtitle: "A distinct point of view",
+              symbol: "✧",
+            },
+          ].map((item) => (
+            <div key={item.title} className="flex items-center gap-4">
+              <span className="font-serif text-[27px] text-[#b69a75]">
+                {item.symbol}
+              </span>
+              <div>
+                <p className="text-[10px] font-bold tracking-[0.13em] text-white">
+                  {item.title}
+                </p>
+                <p className="mt-1 text-[10px] text-[#99919f]">
+                  {item.subtitle}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* LOWER BRAND INFORMATION */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto grid max-w-[1700px] gap-8 px-6 py-10 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16 lg:py-12">
+          <div>
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#c1a47e]">
+              THE THREADRARE PHILOSOPHY
+            </p>
+            <h3 className="mt-4 max-w-[470px] font-serif text-[31px] leading-[1.15] text-[#f1ece5] sm:text-[39px]">
+              Style is personal.
+              <span className="block italic text-[#b69a75]">
+                Make it yours.
+              </span>
+            </h3>
+            <p className="mt-4 max-w-[460px] text-[12px] leading-7 text-[#a9a1ae]">
+              We believe everyday clothing should carry its own character.
+              Explore the collections and discover your expression.
+            </p>
+          </div>
+
+          <div className="lg:pl-10">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#c1a47e]">
+              COLLECTION DIRECTORY
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">
+              {collectionLinks.map((item) => (
+                <FooterLink key={item.to} to={item.to}>
+                  {item.label}
+                </FooterLink>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* COPYRIGHT */}
+      <div className="mx-auto flex max-w-[1700px] flex-col gap-3 px-6 py-6 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-16">
+        <p className="text-[10px] tracking-[0.04em] text-[#918997]">
+          © {new Date().getFullYear()} THREADRARE. All rights reserved.
+        </p>
+
+        <Link
+          to="/"
+          className="font-serif text-[18px] italic tracking-wide text-[#b69a75]"
+        >
+          Made for your own way.
+        </Link>
+
+        <Link
+          to="/about"
+          className="text-[10px] text-[#918997] transition hover:text-[#c1a47e]"
+        >
+          Discover THREADRARE
+        </Link>
+      </div>
+    </footer>
+  );
+}

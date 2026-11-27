@@ -1,0 +1,252 @@
+﻿
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #171717;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: white;
+  background: #171717;
+}
+
+/* THREADRARE desktop header: fixed three-column alignment */
+@media (min-width: 1024px) {
+  .threadrare-header-grid {
+    display: grid !important;
+    grid-template-columns: 200px minmax(0, 1fr) 400px !important;
+    align-items: center !important;
+    gap: 32px !important;
+  }
+
+  .threadrare-header-search {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .threadrare-header-actions {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* THREADRARE desktop header: fixed three-column alignment */
+@media (min-width: 1024px) {
+  .threadrare-header-grid {
+    display: grid !important;
+    grid-template-columns: 200px minmax(0, 1fr) 400px !important;
+    align-items: center !important;
+    gap: 32px !important;
+  }
+
+  .threadrare-header-search {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .threadrare-header-actions {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* ==========================================
+   THREADRARE — PREMIUM HEADER FINAL POLISH
+========================================== */
+
+@media (min-width: 1024px) {
+
+  .threadrare-header-grid {
+    grid-template-columns: 230px minmax(0, 1fr) 430px !important;
+    min-height: 112px !important;
+    gap: 32px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  /* Brand Logo */
+  .threadrare-header-grid > a:first-child {
+    font-size: 30px !important;
+    letter-spacing: -0.085em !important;
+    line-height: 1 !important;
+  }
+
+  /* Search Field */
+  .threadrare-header-search {
+    height: 50px !important;
+    border: 1px solid #dedbd5 !important;
+    border-radius: 5px !important;
+    background: #fff !important;
+  }
+
+  .threadrare-header-search input {
+    height: 100% !important;
+    padding-left: 20px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  .threadrare-header-search button {
+    min-width: 155px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 9px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  .threadrare-header-search button svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  /* Account, Wishlist, Cart */
+  .threadrare-header-actions {
+    gap: 26px !important;
+  }
+
+  .threadrare-header-actions > a {
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+  }
+
+  .threadrare-header-actions > a > span:first-child svg {
+    width: 25px !important;
+    height: 25px !important;
+    stroke-width: 1.65 !important;
+  }
+
+  .threadrare-header-actions > a > span:last-child {
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+
+  .threadrare-header-actions > a > span:last-child > span:first-child {
+    font-size: 10px !important;
+    color: #888 !important;
+    margin-bottom: 3px !important;
+  }
+
+  .threadrare-header-actions > a > span:last-child > span:last-child {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.005em !important;
+  }
+}
+
+/* Category navigation polish */
+@media (min-width: 1024px) {
+  .threadrare-header-grid + nav > div {
+    min-height: 54px !important;
+  }
+
+  .threadrare-header-grid + nav a {
+    font-size: 10px !important;
+    letter-spacing: 0.105em !important;
+  }
+}
+
+/* THREADRARE — balanced category navigation */
+@media (min-width: 1024px) {
+  .threadrare-header-grid + nav > div {
+    width: 100% !important;
+    max-width: 1760px !important;
+    justify-content: space-between !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    gap: 16px !important;
+  }
+
+  .threadrare-header-grid + nav a {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.10em !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* THREADRARE — Compact Header Spacing Fix */
+@media (min-width: 1024px) {
+
+  /* Main header height */
+  .threadrare-header-grid {
+    min-height: 88px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  /* Search height */
+  .threadrare-header-search {
+    height: 46px !important;
+  }
+
+  /* Logo alignment */
+  .threadrare-header-grid > a:first-child {
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+
+  /* Account, Wishlist, Cart */
+  .threadrare-header-actions {
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  /* Category navigation height */
+  .threadrare-header-grid + nav > div {
+    min-height: 46px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .threadrare-header-grid + nav a {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+}
