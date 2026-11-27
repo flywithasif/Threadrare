@@ -18,8 +18,6 @@ const columns = [
     title: "BRAND",
     links: [
       ["What Is THREADRARE", "/about"],
-      ["About Us", "/about"],
-      ["Who We Are", "/about"],
       ["Careers", "/careers"],
       ["Authenticity", "/authenticity"],
       ["Press", "/press"],
@@ -36,7 +34,6 @@ const columns = [
       ["Create a Ticket", "/create-ticket"],
       ["FAQs", "/faq"],
       ["Order Tracking", "/track-order"],
-      ["Shipment Tracking", "/track-order"],
       ["Store Locator", "/store-locator"],
       ["Shopping Guide", "/shopping-guide"],
     ],
@@ -146,4 +143,6 @@ export default function Footer() {
     </footer>
   );
 }
+
+
 

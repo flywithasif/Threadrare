@@ -1,4 +1,5 @@
-﻿import { Link, useLocation } from 'react-router-dom'
+import { products } from "../data/products";
+import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -9,49 +10,6 @@ import {
   Camera,
   MoveUpRight,
 } from 'lucide-react'
-
-const products = [
-  {
-    id: 1,
-    name: 'The Essential Tee',
-    category: 'EVERYDAY COLLECTION',
-    price: 1299,
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000&q=90',
-    tag: 'BESTSELLER',
-    color: 'Off White',
-    slug: 'the-essential-tee',
-  },
-  {
-    id: 2,
-    name: 'Oversized Form Tee',
-    category: 'OVERSIZED COLLECTION',
-    price: 1599,
-    image: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1000&q=90',
-    tag: 'NEW ARRIVAL',
-    color: 'Black',
-    slug: 'oversized-form-tee',
-  },
-  {
-    id: 3,
-    name: 'Classic Heavyweight Tee',
-    category: 'CORE COLLECTION',
-    price: 1499,
-    image: 'https://images.unsplash.com/photo-1527719327859-c6ce80353573?w=1000&q=90',
-    tag: '',
-    color: 'Grey',
-    slug: 'classic-heavyweight-tee',
-  },
-  {
-    id: 4,
-    name: 'The Graphic Statement',
-    category: 'GRAPHIC COLLECTION',
-    price: 1799,
-    image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=1000&q=90',
-    tag: 'LIMITED EDITION',
-    color: 'White',
-    slug: 'the-graphic-statement',
-  },
-]
 
 const collections = [
   {
@@ -237,6 +195,184 @@ function CategoryShowcase({ item, index }) {
     </Link>
   )
 }
+function HomeCollectionSection({ item, wishlist, toggleWishlist, addToBag }) {
+  const collectionProducts = products
+    .filter(item.filter)
+    .slice(0, 4);
+
+  return (
+    <section className="bg-[#faf9f6] px-5 py-14 sm:px-10 sm:py-16 lg:px-16">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="mb-9 flex items-end justify-between gap-4 border-b border-[#dedbd3] pb-5">
+          <div>
+            <p className="mb-3 text-[9px] font-bold tracking-[0.26em] text-[#9b8061]">
+              {item.eyebrow}
+            </p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+              {item.title}<span className="italic text-[#9b8061]">.</span>
+            </h2>
+            <p className="mt-3 text-[11px] text-[#89867f] sm:text-xs">
+              {item.description}
+            </p>
+          </div>
+
+          <Link
+            to={item.path}
+            className="flex shrink-0 items-center gap-2 border-b border-[#292821]/50 pb-2 text-[8px] font-bold tracking-[0.16em] transition-all hover:gap-4 sm:text-[9px]"
+          >
+            VIEW ALL <ArrowUpRight size={14} />
+          </Link>
+        </div>
+
+        {collectionProducts.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-7">
+            {collectionProducts.map((product) => (
+              <article key={product.id} className="group min-w-0">
+                <div className="relative overflow-hidden bg-[#efeee9]">
+                  <Link
+                    to={`/product/${product.slug}`}
+                    className="block aspect-[3/4] overflow-hidden"
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                  </Link>
+
+                  {product.tag && (
+                    <span className="absolute left-2 top-2 bg-[#faf9f6] px-2.5 py-2 text-[7px] font-bold tracking-[0.13em] sm:left-4 sm:top-4 sm:text-[8px]">
+                      {product.tag}
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-label="Toggle wishlist"
+                    className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#faf9f6]/95 transition-transform hover:scale-110 sm:right-4 sm:top-4"
+                  >
+                    <Heart
+                      size={16}
+                      strokeWidth={1.5}
+                      className={
+                        wishlist.includes(product.id)
+                          ? "fill-[#9b8061] text-[#9b8061]"
+                          : ""
+                      }
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={addToBag}
+                    className="absolute bottom-0 left-0 hidden w-full translate-y-full items-center justify-center gap-2 bg-[#191916] py-4 text-[9px] font-bold tracking-[0.18em] text-white transition-transform duration-300 group-hover:translate-y-0 sm:flex"
+                  >
+                    <Plus size={14} /> ADD TO BAG
+                  </button>
+                </div>
+
+                <div className="pt-4">
+                  <p className="mb-2 text-[8px] font-medium tracking-[0.15em] text-[#9b8061]">
+                    {product.category}
+                  </p>
+
+                  <Link to={`/product/${product.slug}`}>
+                    <h3 className="line-clamp-2 min-h-[34px] text-[11px] font-semibold sm:text-sm">
+                      {product.name}
+                    </h3>
+                  </Link>
+
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold sm:text-xs">
+                      Ã¢â€šÂ¹{Number(product.price).toLocaleString("en-IN")}
+                    </p>
+                    <p className="text-[9px] text-[#929087]">
+                      {product.color}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={addToBag}
+                    className="mt-4 w-full border border-[#191916]/25 py-3 text-[8px] font-bold tracking-[0.14em] transition-colors hover:bg-[#191916] hover:text-white sm:hidden"
+                  >
+                    ADD TO BAG
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="py-10 text-center text-sm text-[#89867f]">
+            No products available in this collection yet.
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+const homeProductCollections = [
+  {
+    id: "men",
+    eyebrow: "THE MENSWEAR EDIT",
+    title: "Men's T-Shirts",
+    description: "Everyday essentials and considered silhouettes.",
+    path: "/collections/men",
+    filter: (product) => ["men", "unisex"].includes(product.gender),
+  },
+  {
+    id: "women",
+    eyebrow: "THE WOMENSWEAR EDIT",
+    title: "Women's T-Shirts",
+    description: "Effortless styles made for your everyday.",
+    path: "/collections/women",
+    filter: (product) => ["women", "unisex"].includes(product.gender),
+  },
+  {
+    id: "printed",
+    eyebrow: "GRAPHIC EXPRESSION",
+    title: "Printed T-Shirts",
+    description: "Distinctive graphics and statement-making styles.",
+    path: "/collections/printed",
+    filter: (product) => product.productType === "printed",
+  },
+  {
+    id: "new-arrivals",
+    eyebrow: "FRESH FROM THE STUDIO",
+    title: "New Arrivals",
+    description: "Fresh styles and the latest additions to our collection.",
+    path: "/collections/new-arrivals",
+    filter: (product) => product.isNewArrival === true,
+  },
+  {
+    id: "trending",
+    eyebrow: "THE CURRENT EDIT",
+    title: "Trending Now",
+    description: "A considered edit of standout styles.",
+    path: "/collections/trending",
+    filter: (product) => product.isTrending === true,
+  },
+  {
+    id: "custom",
+    eyebrow: "MAKE IT YOURS",
+    title: "Custom Printed",
+    description: "Personalised pieces made around your ideas.",
+    path: "/collections/custom-printed",
+    filter: (product) => product.isCustomizable === true,
+  },
+  {
+    id: "bulk",
+    eyebrow: "MADE FOR YOUR TEAM",
+    title: "Bulk Printed T-Shirts",
+    description: "Explore apparel options for teams and events.",
+    path: "/collections/bulk-printed",
+    filter: (product) => product.isBulkEligible === true,
+  },
+]
+
 function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
   const location = useLocation()
   const [email, setEmail] = useState('')
@@ -321,7 +457,7 @@ function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
         </div>
 
         <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.35em] text-white/65 lg:block">
-          THREADRARE — EST. IN STYLE
+          THREADRARE Ã¢â‚¬â€ EST. IN STYLE
         </div>
 
         <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-[9px] tracking-[0.2em] text-white/70 sm:flex">
@@ -420,116 +556,80 @@ function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
       </section>
 
 
-      {/* CATEGORY EDITORIAL: MEN, WOMEN AND PRINTED */}
-      {categoryShowcases.slice(0, 3).map((item, index) => (
-        <CategoryShowcase key={item.id} item={item} index={index} />
-      ))}
 
-      {/* NEW ARRIVALS */}
-      <section id="new-arrivals" className="scroll-mt-44 mx-auto max-w-[1700px] px-5 py-12 sm:px-10 sm:py-10 lg:px-16">
-        <div className="mb-12 flex items-end justify-between sm:mb-16">
-          <div>
-            <p className="mb-4 text-[9px] font-bold tracking-[0.28em] text-[#9b8061]">
-              FRESH FROM THE STUDIO
-            </p>
-            <h2 className="text-[38px] font-medium tracking-[-0.06em] sm:text-[58px]">
-              The latest edit<span className="font-serif italic text-[#9b8061]">.</span>
-            </h2>
-            <p className="mt-3 text-xs text-[#89867f]">
-              Pieces worth making room for.
-            </p>
-          </div>
-          <Link
-            to="/collections/new-arrivals"
-            className="hidden items-center gap-3 border-b border-black/40 pb-2 text-[9px] font-bold tracking-[0.18em] sm:flex"
-          >
-            VIEW ALL <ArrowUpRight size={15} />
-          </Link>
-        </div>
+      {/* MEN EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[0]} index={0} />
 
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-          {products.map((product, index) => (
-            <article key={product.id} className="group min-w-0">
-              <div className="relative overflow-hidden bg-[#efeee9]">
-                <Link
-                  to={`/product/${product.slug}`}
-                  className="block aspect-[3/4] overflow-hidden"
-                >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.055]"
-                  />
-                </Link>
+      {/* MEN PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "men")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
 
-                {product.tag && (
-                  <span className="absolute left-2 top-2 bg-[#faf9f6] px-2.5 py-2 text-[7px] font-bold tracking-[0.16em] sm:left-4 sm:top-4 sm:text-[8px]">
-                    {product.tag}
-                  </span>
-                )}
+      {/* WOMEN EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[1]} index={1} />
 
-                <button
-                  onClick={() => toggleWishlist(product.id)}
-                  aria-label="Toggle wishlist"
-                  className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#faf9f6]/95 transition-transform hover:scale-110 sm:right-4 sm:top-4 sm:h-10 sm:w-10"
-                >
-                  <Heart
-                    size={16}
-                    strokeWidth={1.5}
-                    className={wishlist.includes(product.id) ? 'fill-[#9b8061] text-[#9b8061]' : ''}
-                  />
-                </button>
+      {/* WOMEN PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "women")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
 
-                <button
-                  onClick={addToBag}
-                  className="absolute bottom-0 left-0 hidden w-full translate-y-full items-center justify-center gap-2 bg-[#191916] py-4 text-[9px] font-bold tracking-[0.2em] text-white transition-transform duration-300 group-hover:translate-y-0 sm:flex"
-                >
-                  <Plus size={14} /> ADD TO BAG
-                </button>
-              </div>
+      {/* PRINTED EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[2]} index={2} />
 
-              <div className="pt-4 sm:pt-5">
-                <p className="mb-2 text-[7px] font-medium tracking-[0.17em] text-[#9b8061] sm:text-[8px]">
-                  {product.category}
-                </p>
-                <Link to={`/product/${product.slug}`}>
-                  <h3 className="text-[11px] font-semibold tracking-[-0.01em] transition-colors hover:text-[#9b8061] sm:text-sm">
-                    {product.name}
-                  </h3>
-                </Link>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-semibold sm:text-xs">
-                    ₹{product.price.toLocaleString('en-IN')}
-                  </p>
-                  <p className="text-[9px] text-[#929087]">{product.color}</p>
-                </div>
-                <button
-                  onClick={addToBag}
-                  className="mt-4 w-full border border-[#191916]/25 py-3 text-[8px] font-bold tracking-[0.15em] transition-colors hover:bg-[#191916] hover:text-white sm:hidden"
-                >
-                  ADD TO BAG
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+      {/* PRINTED PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "printed")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
 
-        <div className="mt-12 text-center sm:hidden">
-          <Link
-            to="/collections/new-arrivals"
-            className="inline-flex items-center gap-3 border-b border-black pb-3 text-[9px] font-bold tracking-[0.2em]"
-          >
-            EXPLORE ALL ARRIVALS <ArrowRight size={15} />
-          </Link>
-        </div>
-      </section>
+      {/* NEW ARRIVALS PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "new-arrivals")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
 
+      {/* TRENDING EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[3]} index={3} />
 
-      {/* CATEGORY EDITORIAL: TRENDING, CUSTOM AND BULK */}
-      {categoryShowcases.slice(3).map((item, index) => (
-        <CategoryShowcase key={item.id} item={item} index={index + 3} />
-      ))}
+      {/* TRENDING PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "trending")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
+
+      {/* CUSTOM PRINTED EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[4]} index={4} />
+
+      {/* CUSTOM PRINTED PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "custom")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
+
+      {/* BULK PRINTED EDITORIAL */}
+      <CategoryShowcase item={categoryShowcases[5]} index={5} />
+
+      {/* BULK PRINTED PRODUCTS */}
+      <HomeCollectionSection
+        item={homeProductCollections.find((item) => item.id === "bulk")}
+        wishlist={wishlist}
+        toggleWishlist={toggleWishlist}
+        addToBag={addToBag}
+      />
 
       {/* EDITORIAL BRAND STORY */}
       <section className="grid bg-[#e8e5de] lg:grid-cols-2">
@@ -803,7 +903,7 @@ function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
 
         <div className="mx-auto mt-12 flex max-w-[1450px] items-center justify-between gap-4 border-t border-[#b8aa96]/50 pt-5">
           <span className="text-[8px] tracking-[0.2em] text-[#918878]">
-            THREADRARE — MADE FOR YOUR OWN WAY
+            THREADRARE Ã¢â‚¬â€ MADE FOR YOUR OWN WAY
           </span>
           <span className="text-right text-[8px] tracking-[0.2em] text-[#918878]">
             THE ART OF EVERYDAY
@@ -819,6 +919,7 @@ function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
 }
 
 export default Home
+
 
 
 

@@ -1,10 +1,16 @@
-﻿import { useState } from "react";
+import ThreadrareWishlistPage from "./pages/Wishlist";
+import ThreadrareTestimonialsPage from "./pages/footer/Testimonials";
+import PressPage from "./pages/footer/Press";
+import Careers from "./pages/Careers";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import Home from "./pages/Home";
+import ProductDetails from "./pages/ProductDetails";
+import About from "./pages/About";
 import ContactSupport from "./pages/footer/ContactSupport";
 import FAQ from "./pages/footer/FAQ";
 import ShoppingGuide from "./pages/footer/ShoppingGuide";
@@ -20,10 +26,8 @@ import CreateTicket from "./pages/footer/CreateTicket";
 import OrderTracking from "./pages/footer/OrderTracking";
 import StoreLocator from "./pages/footer/StoreLocator";
 import Developer from "./pages/footer/Developer";
-import Careers from "./pages/footer/Careers";
 import Authenticity from "./pages/footer/Authenticity";
 import Press from "./pages/footer/Press";
-import Testimonials from "./pages/footer/Testimonials";
 import CSRCommunity from "./pages/footer/CSRCommunity";
 import Sustainability from "./pages/footer/Sustainability";
 import ResponsibleDisclosure from "./pages/footer/ResponsibleDisclosure";
@@ -138,14 +142,14 @@ export default function App() {
         />
 
         <Route path="/collections" element={<ComingSoon title="Collections" />} />
-        <Route path="/product/:slug" element={<ComingSoon title="Product Details" />} />
+        <Route path="/product/:slug" element={<ProductDetails wishlist={wishlist} setWishlist={setWishlist} setCart={setCart} />} />
         <Route path="/cart" element={<ComingSoon title="Shopping Bag" />} />
-        <Route path="/wishlist" element={<ComingSoon title="Wishlist" />} />
+        <Route path="/wishlist" element={<ThreadrareWishlistPage wishlist={wishlist} setWishlist={setWishlist} setCart={setCart} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/checkout" element={<ComingSoon title="Checkout" />} />
-        <Route path="/about" element={<ComingSoon title="Our Story" />} />
+        <Route path="/about" element={<About />} />
               <Route path="/contact" element={<ContactSupport />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/shopping-guide" element={<ShoppingGuide />} />
@@ -164,7 +168,7 @@ export default function App() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/authenticity" element={<Authenticity />} />
         <Route path="/press" element={<Press />} />
-        <Route path="/testimonials" element={<Testimonials />} />
+        
         <Route path="/csr-community" element={<CSRCommunity />} />
         <Route path="/sustainability" element={<Sustainability />} />
         <Route path="/responsible-disclosure" element={<ResponsibleDisclosure />} />
@@ -182,11 +186,23 @@ export default function App() {
           <Route path="/account/tickets" element={<RaiseTicket />} />
           <Route path="/account/security" element={<AccountSecurity />} />
         </Route>
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/authenticity" element={<Authenticity />} />
+            <Route path="/press" element={<PressPage />} />
+            <Route path="/testimonials" element={<ThreadrareTestimonialsPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>
   );
 }
+
+
+
+
+
+
+
+
 
 
 
