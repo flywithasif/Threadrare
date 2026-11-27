@@ -23,6 +23,8 @@ export default function Register() {
 
   return (
     <AccountLayout
+      image="https://images.unsplash.com/photo-1780566759977-ff8b5d53731c?auto=format&fit=crop&w=1600&q=85"
+      imageAlt="THREADRARE registration fashion editorial"
       eyebrow="JOIN THE THREADRARE COMMUNITY"
       title="Create your"
       accent=" account."
@@ -84,3 +86,4 @@ export default function Register() {
     </AccountLayout>
   );
 }
+

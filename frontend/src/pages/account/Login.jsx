@@ -1,18 +1,23 @@
 ﻿import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Mail, LockKeyhole, Eye, EyeOff, ArrowRight, ShieldCheck, Headphones } from "lucide-react";
 import AccountLayout from "./AccountLayout";
 
 export default function Login() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
 
   function handleSubmit(event) {
     event.preventDefault();
+    localStorage.setItem("threadrare_demo_session", "active");
+    navigate("/account", { replace: true });
   }
 
   return (
     <AccountLayout
+      image="https://images.unsplash.com/photo-1754473397061-e18dc1091855?auto=format&fit=crop&w=1600&q=85"
+      imageAlt="THREADRARE login fashion editorial"
       eyebrow="THE THREADRARE EXPERIENCE"
       title="Welcome back"
       accent="."
@@ -65,3 +70,5 @@ export default function Login() {
     </AccountLayout>
   );
 }
+
+

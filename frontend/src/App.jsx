@@ -33,6 +33,16 @@ import Shop from "./pages/Shop";
 import Login from "./pages/account/Login";
 import Register from "./pages/account/Register";
 import ForgotPassword from "./pages/account/ForgotPassword";
+import ProtectedRoute from "./components/account/ProtectedRoute";
+import AccountDashboard from "./pages/account/AccountDashboard";
+import MyOrders from "./pages/account/MyOrders";
+import TrackOrder from "./pages/account/TrackOrder";
+import EditProfile from "./pages/account/EditProfile";
+import MyAddresses from "./pages/account/MyAddresses";
+import MyWishlist from "./pages/account/MyWishlist";
+import ShoppingBagPage from "./pages/account/ShoppingBag";
+import RaiseTicket from "./pages/account/RaiseTicket";
+import AccountSecurity from "./pages/account/AccountSecurity";
 
 import MenTshirts from "./pages/MenTshirts";
 import WomenTshirts from "./pages/WomenTshirts";
@@ -159,11 +169,23 @@ export default function App() {
         <Route path="/offer-zone" element={<OfferZone />} />
         <Route path="/sitemap" element={<Sitemap />} />
         <Route path="/journal" element={<Journal />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/account" element={<AccountDashboard />} />
+          <Route path="/account/orders" element={<MyOrders />} />
+          <Route path="/account/track-order" element={<TrackOrder />} />
+          <Route path="/account/profile" element={<EditProfile />} />
+          <Route path="/account/addresses" element={<MyAddresses />} />
+          <Route path="/account/wishlist" element={<MyWishlist />} />
+          <Route path="/account/bag" element={<ShoppingBagPage />} />
+          <Route path="/account/tickets" element={<RaiseTicket />} />
+          <Route path="/account/security" element={<AccountSecurity />} />
+        </Route>
       </Routes>
       <Footer />
     </BrowserRouter>
   );
 }
+
 
 
 
