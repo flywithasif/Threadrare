@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import ScrollToTop from "./components/layout/ScrollToTop";
 import Home from "./pages/Home";
 import ContactSupport from "./pages/footer/ContactSupport";
 import FAQ from "./pages/footer/FAQ";
@@ -74,6 +75,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Navbar wishlistCount={wishlist.length} cartCount={cart} />
 
       <Routes>
@@ -185,6 +187,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
