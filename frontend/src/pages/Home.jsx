@@ -813,82 +813,13 @@ function Home({ wishlist = [], setWishlist = () => {}, setCart = () => {} }) {
 
 
       {/* FOOTER */}
-      <footer className="bg-[#191916] px-6 pb-8 pt-16 text-white sm:px-12 sm:pt-20 lg:px-20">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-8 border-b border-white/15 pb-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1fr]">
-            <div>
-              <Link
-                to="/"
-                className="text-[31px] font-extrabold tracking-[-0.09em]"
-              >
-                THREADRARE<span className="text-[#b69a77]">.</span>
-              </Link>
-              <p className="mt-6 max-w-[300px] text-xs leading-7 text-white/45">
-                Thoughtfully made essentials. A little different, by design.
-                Made for the ones who make their own rules.
-              </p>
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-flex items-center gap-3 text-[9px] font-semibold tracking-[0.18em] text-white/70 transition-colors hover:text-[#c2a47d]"
-              >
-                <Camera size={16} /> FOLLOW OUR JOURNEY
-              </a>
-            </div>
 
-            <div>
-              <h3 className="mb-7 text-[9px] font-bold tracking-[0.22em] text-[#c2a47d]">
-                EXPLORE
-              </h3>
-              <div className="space-y-4 text-xs text-white/55">
-                <Link to="/shop" className="block transition-colors hover:text-white">Shop all</Link>
-                <Link to="/collections/men" className="block transition-colors hover:text-white">Men</Link>
-                <Link to="/collections/women" className="block transition-colors hover:text-white">Women</Link>
-                <Link to="/collections/new-arrivals" className="block transition-colors hover:text-white">New arrivals</Link>
-                <Link to="/collections/trending" className="block transition-colors hover:text-white">Trending</Link>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-7 text-[9px] font-bold tracking-[0.22em] text-[#c2a47d]">
-                COLLECTIONS
-              </h3>
-              <div className="space-y-4 text-xs text-white/55">
-                <Link to="/collections/printed" className="block transition-colors hover:text-white">Printed tees</Link>
-                <Link to="/collections/custom-printed" className="block transition-colors hover:text-white">Custom printed</Link>
-                <Link to="/collections/bulk-printed" className="block transition-colors hover:text-white">Bulk orders</Link>
-                <Link to="/about" className="block transition-colors hover:text-white">Our story</Link>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-7 text-[9px] font-bold tracking-[0.22em] text-[#c2a47d]">
-                CUSTOMER CARE
-              </h3>
-              <div className="space-y-4 text-xs text-white/55">
-                <a href="mailto:hello@threadrare.com" className="block transition-colors hover:text-white">Contact us</a>
-                <Link to="/account" className="block transition-colors hover:text-white">My account</Link>
-                <Link to="/cart" className="block transition-colors hover:text-white">Shopping bag</Link>
-                <Link to="/about" className="block transition-colors hover:text-white">Help & information</Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-between gap-5 pt-7 text-[8px] tracking-[0.13em] text-white/35 sm:flex-row sm:items-center">
-            <p>© 2026 THREADRARE. ALL RIGHTS RESERVED.</p>
-            <p>DESIGNED WITH INTENTION. WORN WITH PURPOSE.</p>
-            <a href="#top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 transition-colors hover:text-white">
-              BACK TO TOP <MoveUpRight size={12} />
-            </a>
-          </div>
-        </div>
-      </footer>
     </main>
   )
 }
 
 export default Home
+
 
 
 

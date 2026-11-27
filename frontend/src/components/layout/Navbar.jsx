@@ -94,7 +94,7 @@ export default function Navbar({ wishlistCount = 0, cartCount = 0 }) {
 
               {/* Account */}
               <Link
-                to="/register"
+                to="/login"
                 className="hidden items-center gap-3 transition hover:text-[#76512f] sm:flex"
               >
                 <UserRound size={27} strokeWidth={1.6} />
@@ -235,7 +235,7 @@ export default function Navbar({ wishlistCount = 0, cartCount = 0 }) {
 
             <div className="grid grid-cols-2 gap-3 pt-6">
               <Link
-                to="/register"
+                to="/login"
                 onClick={closeMenu}
                 className="flex items-center justify-center gap-2 border border-black/15 py-4 text-[9px] font-bold tracking-widest"
               >
@@ -267,6 +267,7 @@ export default function Navbar({ wishlistCount = 0, cartCount = 0 }) {
     </>
   );
 }
+
 
 
 

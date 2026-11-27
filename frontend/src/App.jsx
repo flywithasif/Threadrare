@@ -30,6 +30,9 @@ import OfferZone from "./pages/footer/OfferZone";
 import Sitemap from "./pages/footer/Sitemap";
 import Journal from "./pages/footer/Journal";
 import Shop from "./pages/Shop";
+import Login from "./pages/account/Login";
+import Register from "./pages/account/Register";
+import ForgotPassword from "./pages/account/ForgotPassword";
 
 import MenTshirts from "./pages/MenTshirts";
 import WomenTshirts from "./pages/WomenTshirts";
@@ -126,7 +129,9 @@ export default function App() {
         <Route path="/product/:slug" element={<ComingSoon title="Product Details" />} />
         <Route path="/cart" element={<ComingSoon title="Shopping Bag" />} />
         <Route path="/wishlist" element={<ComingSoon title="Wishlist" />} />
-        <Route path="/register" element={<ComingSoon title="Create Account" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/checkout" element={<ComingSoon title="Checkout" />} />
         <Route path="/about" element={<ComingSoon title="Our Story" />} />
               <Route path="/contact" element={<ContactSupport />} />
@@ -159,5 +164,6 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 

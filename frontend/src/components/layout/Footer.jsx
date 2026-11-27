@@ -61,7 +61,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#26212a] text-white">
+    <footer className="bg-[#000000] text-white">
       <div className="mx-auto grid max-w-[1700px] grid-cols-1 gap-12 px-6 py-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr_1.15fr] lg:gap-10 lg:px-16 lg:py-20">
         <div className="max-w-[400px]">
           <Link to="/" className="inline-block">
@@ -146,3 +146,4 @@ export default function Footer() {
     </footer>
   );
 }
+
